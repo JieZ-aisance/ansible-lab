@@ -18,7 +18,8 @@ test:
 managed:
   children:
     dev:
-    # http_port: 81
+    http_port: 81
+    ##越具体越优先
     test:
   vars:
     ansible_user: my_user_ubuntu

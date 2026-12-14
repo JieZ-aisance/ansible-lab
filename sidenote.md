@@ -22,3 +22,15 @@ ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExGKOjcI5988fC6A9+ULqG/j+wOj4PxSnW31Z2SK4mf
 # ansible安装在虚拟机的虚拟环境里，用venv，ubuntu不许直接往系统里装python包
 每次进control虚拟机，需要激活venv
 source ~/.venvs/ansible/bin/activate
+
+# ansible常用命令行
+程序	用途
+ansible	执行一次性命令（就是上面那条）
+ansible-playbook	运行 playbook，以后用得最多
+ansible-inventory	查看、检查主机清单
+ansible-doc	查看模块的说明文档
+ansible-vault	加密密码等敏感信息
+ansible-galaxy	下载和创建 roles、collections
+ansible-config	查看 Ansible 的配置
+
+# metegroup元组管理，把虚拟机分组，按照组管理
