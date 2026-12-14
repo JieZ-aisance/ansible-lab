@@ -11,6 +11,8 @@ control                 Running           192.168.252.2    Ubuntu 24.04 LTS    z
 node1                   Running           192.168.252.3    Ubuntu 24.04 LTS    zone1
 node2                   Running           192.168.252.4    Ubuntu 24.04 LTS    zone1
 
+
+user default: ubuntu
 # ssh
 multipass exec control -- ssh-keygen -t ed25519 -N "" -f /home/ubuntu/.ssh/id_ed25519
 PUBKEY=$(multipass exec control -- cat /home/ubuntu/.ssh/id_ed25519.pub)
@@ -35,6 +37,12 @@ ansible-config	查看 Ansible 的配置
 
 # metegroup元组管理，把虚拟机分组，按照组管理
 越具体越优先
+
+# ansible-lint
+用来检查代码
+1，安装pip install ansible-lint 在venv环境，不在本机
+2，检查 ansible-lint playbook.yaml
+3，注意playbook结尾要有结尾符号，结尾符号之后不能有空格等，十分严格
 
 # Playbook
 ## 常用模块
@@ -86,3 +94,8 @@ uri	发送 HTTP 请求，可以用来检查网站能不能访问
 
 
 有🌟的是部署blazor常用的
+
+
+# Reference
+1， https://docs.ansible.com/projects/ansible/latest/getting_started/index.html
+三个虚拟机部署，虚拟机清单，元组metagroup管理虚拟机
