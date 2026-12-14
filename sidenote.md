@@ -34,3 +34,55 @@ ansible-galaxy	下载和创建 roles、collections
 ansible-config	查看 Ansible 的配置
 
 # metegroup元组管理，把虚拟机分组，按照组管理
+越具体越优先
+
+# Playbook
+## 常用模块
+文件和目录
+
+模块	作用
+⭐ file	创建/删除文件和目录，修改权限、所有者
+⭐ copy	把控制节点上的文件复制到主机上，或者直接用 content 写入内容
+⭐ template	和 copy 类似，但会先把文件里的 {{ 变量 }} 替换掉。生成配置文件主要靠它
+lineinfile	确保文件里有（或没有）某一行，适合改配置文件里的单个设置
+unarchive	解压 zip、tar.gz 等压缩包到主机上
+fetch	反方向：从主机上取文件回控制节点
+
+软件包
+
+模块	作用
+⭐ apt	Ubuntu/Debian 上安装、卸载软件
+dnf	Red Hat/Rocky 系统上的对应模块
+package	通用写法，自动选择 apt 或 dnf
+pip	安装 Python 包
+get_url	从网上下载文件，比如下载安装脚本
+
+服务
+
+模块	作用
+⭐ systemd_service	启动、停止、重启服务，设置开机自启。Blazor 应用就是注册成 systemd 服务来运行
+service	通用写法，不限于 systemd
+
+用户和权限
+
+模块	作用
+user	创建、删除用户
+group	创建、删除用户组
+
+执行命令（尽量少用，前面说过它们每次都报 changed）
+
+模块	作用
+command	执行一条命令
+shell	和 command 类似，但支持管道 |、重定向 > 等 shell 语法
+
+调试和检查
+
+模块	作用
+⭐ debug	打印信息或变量的值，排查问题时最常用
+ping	测试连接
+assert	检查某个条件是否成立，不成立就让任务失败
+wait_for	等待某个端口打开，比如等应用启动完成后再进行下一步
+uri	发送 HTTP 请求，可以用来检查网站能不能访问
+
+
+有🌟的是部署blazor常用的
