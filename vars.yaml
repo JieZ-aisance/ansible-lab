@@ -1,0 +1,4 @@
+---
+apache_package:
+  Debian: apache2
+  RedHat: httpd

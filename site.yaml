@@ -1,0 +1,25 @@
+---
+- name: Install and start Apache in Linux
+  hosts: dev
+  become: true
+  ## become: true：用管理员权限执行，最佳实践写在具体任务下，权限越小越安全
+  vars_files:
+    - vars.yaml
+  tasks:
+    - name: Ensure the apache2 package is installed
+      ansible.builtin.package:
+        name: "{{ apache_package[ansible_facts['os_family']] }}"
+        state: present
+    - name: Start the apache2 service if needed
+      ansible.builtin.service:
+        name: apache2
+        state: started
+        enabled: true
+    - name: Show OS facts
+      ansible.builtin.setup:
+        filter:
+          - 'os_family'
+          - 'ansible_distribution'
+    - name: Print OS family
+      ansible.builtin.debug:
+        var: ansible_facts['os_family']

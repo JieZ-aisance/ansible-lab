@@ -10,7 +10,7 @@ Name                    State             IPv4             Image               Z
 control                 Running           192.168.252.2    Ubuntu 24.04 LTS    zone1
 node1                   Running           192.168.252.3    Ubuntu 24.04 LTS    zone1
 node2                   Running           192.168.252.4    Ubuntu 24.04 LTS    zone1
-
+IP是创建虚拟机时自动分配的
 
 user default: ubuntu
 # ssh
@@ -24,6 +24,8 @@ ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExGKOjcI5988fC6A9+ULqG/j+wOj4PxSnW31Z2SK4mf
 # ansible安装在虚拟机的虚拟环境里，用venv，ubuntu不许直接往系统里装python包
 每次进control虚拟机，需要激活venv
 source ~/.venvs/ansible/bin/activate
+
+
 
 # ansible常用命令行
 程序	用途
@@ -45,6 +47,19 @@ ansible-config	查看 Ansible 的配置
 3，注意playbook结尾要有结尾符号，结尾符号之后不能有空格等，十分严格
 
 # Playbook
+## components
+## vars
+var可以写在同一个文件里，也可以创建新的yaml
+自动加载，可以不在playbook里写引用，文件名必须和清单里的组名、主机名完全一致，例如
+group_vars/dev.yaml	dev 组里的所有主机
+## facts
+facts 是 Ansible 在每台机器上自动收集到的信息：操作系统、版本、IP 地址、内存、磁盘、CPU 等等。
+
+关于 ansible-playbook 命令的两点补充：
+
+1. 每次都重新收集，所以信息总是最新的
+2. 不需要是可以关掉 gather_facts: false 在cfg里配置
+
 ## 常用模块
 文件和目录
 
