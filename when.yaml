@@ -1,0 +1,18 @@
+---
+- name: Website health check
+  hosts: dev
+  tasks:
+    - name: Check if the website is up
+      ansible.builtin.uri:
+        url: http://localhost
+        status_code: 200
+      register: website_status        # ① 把这个任务的结果存进变量
+      ignore_errors: true             # ② 网站挂了也不要中断 playbook
+    - name: Show registered result
+      ansible.builtin.debug:
+        var: website_status
+
+    - name: Report failure
+      ansible.builtin.debug:
+        msg: "Health check failed. Please investigate"
+      when: website_status.status != 200    # ③ 根据上一个任务的结果判断

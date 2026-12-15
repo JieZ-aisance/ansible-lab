@@ -60,6 +60,24 @@ facts 是 Ansible 在每台机器上自动收集到的信息：操作系统、�
 1. 每次都重新收集，所以信息总是最新的
 2. 不需要是可以关掉 gather_facts: false 在cfg里配置
 
+name: "{{ apache_package[ansible_facts['os_family']] }}"
+ansible_facts	Ansible 内置的特殊变量，也是一个字典，里面存着 Gathering Facts 收集到的这台机器的所有信息
+
+### jinja模版
+1. {{}}占位变量符号，替换成实际的值
+2. 修改变量，或者在配置文件中加入逻辑。
+3. 根据条件动态地改变配置。
+4. 让某个任务对多个项目进行循环
+
+### 在playbook使用handler
+目的：实现只有在受控节点上发生了改动时才执行任务。
+handler会在一组任务运行完之后被调用，例如如果被指发生了变化，就重启某个服务。
+1. 普通task每次都会执行
+2. handler只有被notify通知，并且通知它的那个任务结果是changed时才会执行
+3. 无论被通知多少次，handler都只在所有任务结束后执行一次
+
+防止不执行的办法 force-handler
+
 ## 常用模块
 文件和目录
 
