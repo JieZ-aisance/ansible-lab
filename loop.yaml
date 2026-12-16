@@ -1,0 +1,23 @@
+---
+- name: Practice loops
+  hosts: managed
+  become: true
+  tasks:
+    - name: Create app directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0755"
+      loop:
+        - /opt/myapp/logs
+        - /opt/myapp/config
+        - /opt/myapp/data
+
+    - name: Add several users
+      ansible.builtin.user:
+        name: "{{ item }}"
+        state: present
+        groups: users
+      loop:
+        - testuser1
+        - testuser2
