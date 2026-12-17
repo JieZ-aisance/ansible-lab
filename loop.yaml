@@ -12,12 +12,46 @@
         - /opt/myapp/logs
         - /opt/myapp/config
         - /opt/myapp/data
-
-    - name: Add several users
+    # - name: Add several users
+    #   ansible.builtin.user:
+    #     name: "{{ item }}"
+    #     state: present
+    #     groups: users
+    #   loop:
+    #     - testuser1
+    #     - testuser2
+    - name: Add users with list of hash
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        state: present
+        groups: "{{ item.groups }}"
+      loop:
+        - { name: 'testuser1', groups: 'users' }
+        - { name: 'testuser2', groups: 'users' }
+    - name: Remove test users
       ansible.builtin.user:
         name: "{{ item }}"
-        state: present
-        groups: users
+        state: absent
+        remove: true
       loop:
         - testuser1
         - testuser2
+    - name: Using dict2items
+      ansible.builtin.debug:
+        msg: "{{ item.key }}: {{ item.value.ip_address }} {{ item.value.role }}"
+      loop: "{{ server_configs | dict2items }}"
+      vars:
+        server_configs:
+          web_01:
+            ip_address: "10.1.1.50"
+            role: "frontend"
+          db_01:
+            ip_address: "10.1.1.100"
+            role: "backend_db"
+    - name: Register loop output as a variable
+      ansible.builtin.command: "echo {{ item }}"
+      loop:
+        - "one"
+        - "two"
+      register: echo_result
+      changed_when: false

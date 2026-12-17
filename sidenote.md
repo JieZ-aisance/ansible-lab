@@ -79,8 +79,12 @@ handler会在一组任务运行完之后被调用，例如如果被指发生了�
 防止不执行的办法 force-handler
 ### playbook使用when
 
+### loop
+1,loop只接受列表，dict2items 的作用就是把字典转换成列表，| 是过滤器（filter）：把左边的值交给右边的函数处理，类似 Linux 命令行里的管道。server_configs | dict2items 就是"把 server_configs 转换成列表"
+
 ## 常用模块
 文件和目录
+
 
 模块	作用
 ⭐ file	创建/删除文件和目录，修改权限、所有者
@@ -128,6 +132,11 @@ uri	发送 HTTP 请求，可以用来检查网站能不能访问
 
 
 有🌟的是部署blazor常用的
+
+# 补充
+1. shell 
+你在终端里输入的每一行命令，并不是直接交给操作系统执行的，而是先交给一个叫 shell 的程序解读。常见的 shell 有 bash、sh，你 Mac 上用的是 zsh。
+2. command 是windows上的一种shell，和zsh是一种
 
 
 # Reference
