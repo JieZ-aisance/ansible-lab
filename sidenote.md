@@ -82,6 +82,14 @@ handler会在一组任务运行完之后被调用，例如如果被指发生了�
 ### loop
 1,loop只接受列表，dict2items 的作用就是把字典转换成列表，| 是过滤器（filter）：把左边的值交给右边的函数处理，类似 Linux 命令行里的管道。server_configs | dict2items 就是"把 server_configs 转换成列表"
 
+2， loop可以快速对比C#的foreach循环，鉴于有ai帮忙，而它的内容又很多，因此我们可以在学习完主干后，大致浏览剩余部分即可。
+
+### Roles
+1. role可以根据一套约定好的文件结构，自动加载相关的变量、文件roles/
+2. 执行顺序：roles（先）→ tasks（后）→ handlers（最后）
+3. 生成role空骨架的命令： 
+
+    
 ## 常用模块
 文件和目录
 
